@@ -18,7 +18,7 @@
 
 #### 1，接入方准备: 充值回调地址 提供到荔枝
 
-## 3，sdk接口
+## 4，sdk接口
 ### 1、初始化接口 LzLiveClient#init(Application application, boolean needMinRoom, boolean needUserDothing, String appKey)
 
 
