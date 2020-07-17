@@ -1,6 +1,6 @@
 ## 1，sdk总体流程图
-
-
+![总流程](https://ibb.co/dpKsgGY)
+![登陆流程](https://ibb.co/j6MzSXp)
 ## 2，接入准备
 Android端：
 
