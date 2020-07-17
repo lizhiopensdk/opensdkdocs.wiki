@@ -4,19 +4,19 @@
 ## 2,登陆流程图
 ![登陆流程图](https://github.com/lizhiopensdk/opensdkdocs/blob/master/8248ec1a-50a5-4483-a3c8-6cd10264bc4d.png)
 ## 3，接入准备
-Android端：
+### Android端：
 
-### 1.申请appKey
+#### 1.申请appKey
 
-### 2.请确保targetSdkVersion>=26
+#### 2.请确保targetSdkVersion>=26
 
-### 3.添加SDK依赖的第三方包
+#### 3.添加SDK依赖的第三方包
 
-### 4，添加混淆文件
+#### 4，添加混淆文件
 
-## 服务端：
+### 服务端：
 
-### 1，接入方准备: 充值回调地址 提供到荔枝
+#### 1，接入方准备: 充值回调地址 提供到荔枝
 
 ## 3，sdk接口
 ### 1、初始化接口 LzLiveClient#init(Application application, boolean needMinRoom, boolean needUserDothing, String appKey)
