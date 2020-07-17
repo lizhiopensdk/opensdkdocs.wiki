@@ -1,5 +1,5 @@
 ## 1，sdk总体流程图
-![总流程](https://ibb.co/dpKsgGY)
+![总流程](https://github.com/lizhiopensdk/opensdkdocs/blob/master/%E5%BC%80%E6%94%BE%E8%83%BD%E5%8A%9Bsdk%E6%B5%81%E7%A8%8B%E5%9B%BE.jpg)
 ![登陆流程](https://ibb.co/j6MzSXp)
 ## 2，接入准备
 Android端：
