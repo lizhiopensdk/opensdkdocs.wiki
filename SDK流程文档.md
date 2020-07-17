@@ -2,7 +2,7 @@
 ![总流程](https://github.com/lizhiopensdk/opensdkdocs/blob/master/%E5%BC%80%E6%94%BE%E8%83%BD%E5%8A%9Bsdk%E6%B5%81%E7%A8%8B%E5%9B%BE.jpg)
 
 ## 2,登陆流程图
-![登陆流程图](https://github.com/lizhiopensdk/opensdkdocs/blob/master/8248ec1a-50a5-4483-a3c8-6cd10264bc4d.png)
+![登陆流程](https://github.com/lizhiopensdk/opensdkdocs/blob/master/%E8%83%BD%E5%8A%9B%E5%BC%80%E6%94%BE-%E7%99%BB%E5%BD%95%E6%B5%81%E7%A8%8B.jpg)
 ## 3，接入准备
 ### Android端：
 
