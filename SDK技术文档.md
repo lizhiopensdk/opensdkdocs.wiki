@@ -72,6 +72,10 @@ App build.gradle
 
 android {
 
+    defaultConfig {
+        multiDexEnabled true
+    }
+
     packagingOptions {
 
         exclude 'lib/*/libRSSupport.so'
@@ -88,6 +92,8 @@ android {
 
         exclude 'lib/x86*/*.so'
 
+        exclude 'lib/armeabi/*.so'
+
     }
 
     compileOptions {
@@ -100,8 +106,13 @@ android {
 
 }
 
+dependencies {
+    implementation 'com.lizhifm.sdk.live:lzlive-lib:+'
+}
+```
 
-
+若集成方遇到第三方库冲突,可使用exclude去掉sdk内部对应的库,如下:
+```groovy
 dependencies {
 
     implementation 'com.android.support:appcompat-v7:26.1.0’
@@ -142,38 +153,6 @@ dependencies {
     implementation "io.reactivex.rxjava2:rxjava:2.2.8"
 
     implementation 'com.nineoldandroids:library:2.4.0'
-
-}
-```
-
-若集成方没用到上述常用库,即可去掉对应的exclude和implementation.如集成方没用到lifecycle和okhttp,则依赖如下:
-```groovy
-dependencies {
-
-    implementation 'com.android.support:appcompat-v7:26.1.0’
-
-    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
-
-    implementation('com.lizhifm.sdk.live:lzlive-lib:+') {
-
-        exclude group: 'com.android.support', module: 'appcompat-v7'
-
-        exclude group: 'com.android.support', module: 'constraint-layout'
-
-        exclude group: 'com.android.databinding'
-
-        exclude group: 'com.google.code.gson'
-
-        exclude group: 'com.github.bumptech.glide'
-
-    }
-
-    implementation "com.google.code.gson:gson:2.7"
-
-    implementation "com.github.bumptech.glide:glide:3.7.0"
-
-    implementation "io.reactivex.rxjava2:rxjava:2.2.8"
-
 }
 ```
 
