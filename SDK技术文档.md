@@ -27,9 +27,9 @@ buildscript {
 
        }
 
-        maven { url 'http://maven.aliyun.com/nexus/content/groups/public’ }
+        maven { url 'http://maven.aliyun.com/nexus/content/groups/public' }
 
-        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/‘ }
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
 
     }
 
@@ -57,9 +57,9 @@ buildscript {
 
             }
 
-        maven { url 'http://maven.aliyun.com/nexus/content/groups/public’ }
+        maven { url 'http://maven.aliyun.com/nexus/content/groups/public' }
 
-        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/‘ }
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
 
     }
 
@@ -84,7 +84,7 @@ android {
 
         exclude 'META-INF/ktor-io.kotlin_module'
 
-        exclude 'META-INF/proguard/coroutines.pro’
+        exclude 'META-INF/proguard/coroutines.pro'
 
         exclude 'lib/arm64*/*.so'
 
@@ -115,7 +115,7 @@ dependencies {
 ```groovy
 dependencies {
 
-    implementation 'com.android.support:appcompat-v7:26.1.0’
+    implementation 'com.android.support:appcompat-v7:26.1.0'
 
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 
