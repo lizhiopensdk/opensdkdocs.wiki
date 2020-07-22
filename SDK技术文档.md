@@ -6,7 +6,7 @@
 
 ### 1.申请appKey
 
-### 2.请确保targetSdkVersion>=26
+### 2.请确保targetSdkVersion>=26，在AndroidManifest添加tools:replace="android:name,android:label"
 
 ### 3.添加SDK依赖的第三方包
 
