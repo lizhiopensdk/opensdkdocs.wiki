@@ -529,7 +529,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
          */
         public String avatarUrl;
         /**
-         * 用户性别 0：男 1：女
+         * 用户性别 0：男 1：女 2：未知
          */
         public int gender;
         /**
