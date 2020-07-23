@@ -6,7 +6,11 @@
 
 ### 1.申请appKey
 
-### 2.请确保targetSdkVersion>=26，在AndroidManifest添加tools:replace="android:name,android:label"
+### 2.请确保targetSdkVersion>=26，在AndroidManifest添加
+```groovy
+tools:replace="android:name,android:label"
+android:networkSecurityConfig="@xml/lz_network_security_config"
+```
 
 ### 3.添加SDK依赖的第三方包
 
@@ -74,6 +78,9 @@ android {
 
     defaultConfig {
         multiDexEnabled true
+        ndk {
+            abiFilters 'armeabi-v7a' 
+        }
     }
 
     packagingOptions {
@@ -154,6 +161,12 @@ dependencies {
 
     implementation 'com.nineoldandroids:library:2.4.0'
 }
+```
+
+若项目使用的androidx,请添加以下库:
+```groovy
+    implementation "com.android.support:support-annotations:28.0.0"
+    annotationProcessor "com.android.support:support-annotations:28.0.0"
 ```
 
 ### 4、混淆(见附件)
