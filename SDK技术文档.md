@@ -9,7 +9,7 @@
 ### 2.请确保targetSdkVersion>=26，在AndroidManifest添加
 ```groovy
 tools:replace="android:name,android:label"
-android:networkSecurityConfig="@xml/lz_network_security_config"
+如果targetSdkVersion>=29，请添加：android:networkSecurityConfig="@xml/lz_network_security_config"
 ```
 
 ### 3.添加SDK依赖的第三方包
