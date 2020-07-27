@@ -171,7 +171,7 @@ dependencies {
 
 ### 4、混淆(见附件)
 
-proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
+proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'[混淆文件](https://github.com/lizhiopensdk/opensdkdocs/blob/master/proguard-project.txt)
 
 
 
