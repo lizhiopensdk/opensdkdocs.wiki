@@ -301,7 +301,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
 #### 参数说明：
 |字段名      | 类型       | 描述                                       |
 | -------- | ---------- | ---------------------------------------- |
-| openId   | String |  app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位    |
+| openId   | String |  app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位；如果是游客模式请传LzLiveSession.DEFAULT_OPENID；    |
 | exId   | String |  直播流的类型标签，详见下面说明    |
 | freshType   | int32 |  刷新方式 1：数据刷新 2：下一页刷新（每页数据10条）；这里注意只有刷新方式选择为1，并且用户已经登录的时候，并且needUserDothing为true的时候，才会返回用户关注主播动态数据 |
 | liveFlowCallback   | LiveFlowCallback | 刷新数据返回回调  |
@@ -452,7 +452,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
 
 |字段名      | 类型       | 描述                                       |
 | -------- | ---------- | ---------------------------------------- |
-| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位    |
+| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位； 如果是游客模式请传LzLiveSession.DEFAULT_OPENID；   |
 | lives  | List<Long>    |        想要刷新的直播间的lievId集合   |
 | needUserDothing | boolean      | 是否需要用户关注主播动态数据（true：需要， false：不需要），该功能开启之后，在用户登陆的情况下，用户刷新直播流LzLiveClient#requestLiveFlow时，会同时返回用户关注主播的直播间的状态    |
 | callback   | LiveDynamicIndoCallback      | 数据返回的回调  |
@@ -506,7 +506,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
 
 |字段名      | 类型       | 描述                                       |
 | -------- | ---------- | ---------------------------------------- |
-| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位  |
+| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位；如果是游客模式请传LzLiveSession.DEFAULT_OPENID；  |
 | context  | Context    | 跳转到直播间Activity需要的Context   |
 | liveId | long  | 想要跳转的直播间liveId  |
 
@@ -575,7 +575,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
 
 |字段名      | 类型       | 描述                                       |
 | -------- | ---------- | ---------------------------------------- |
-| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位  |
+| openId   | String | app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位；如果是游客模式请传LzLiveSession.DEFAULT_OPENID；  |
 
 #### 参考代码：
  ```java
