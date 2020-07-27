@@ -408,7 +408,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'
          */
         public String cover;
         /**
-         * 直播间json信息：包含直播liveId，直播间状态
+         * 直播间json信息：包含直播liveId，直播间状态 {"liveId":"5124150259127814710","extraData":{"userId":2700182847481698860},"type":1000}
          */
         public String action;
    }
