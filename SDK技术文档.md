@@ -176,7 +176,9 @@ dependencies {
 ```
 
 注意:
+
 1、compileSdkVersion需大于等于28
+
 2、lzlive-lib的版本不要直接使用com.lizhifm.sdk.live:lzlive-lib:+,需要找我们要明确的版本.(一般提供的demo里有明确版本)
 
 ### 4、混淆(见附件)
