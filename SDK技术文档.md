@@ -75,6 +75,7 @@ App build.gradle
 ```groovy
 
 android {
+    compileSdkVersion 28
 
     defaultConfig {
         multiDexEnabled true
@@ -132,6 +133,8 @@ dependencies {
 
         exclude group: 'com.android.support', module: 'constraint-layout'
 
+        exclude group: 'com.android.support', module: 'design'
+
         exclude group: 'android.arch.lifecycle'
 
         exclude group: 'com.android.databinding'
@@ -144,6 +147,9 @@ dependencies {
 
         exclude group: 'com.nineoldandroids'
     }
+
+    //noinspection GradleCompatible
+    implementation "com.android.support:design:28.0.0"
 
     implementation "com.squareup.okhttp3:okhttp:3.12.12"
 
@@ -168,6 +174,10 @@ dependencies {
     implementation "com.android.support:support-annotations:28.0.0"
     annotationProcessor "com.android.support:support-annotations:28.0.0"
 ```
+
+注意:
+1、compileSdkVersion需大于等于28
+2、lzlive-lib的版本不要直接使用com.lizhifm.sdk.live:lzlive-lib:+,需要找我们要明确的版本.(一般提供的demo里有明确版本)
 
 ### 4、混淆(见附件)
 
