@@ -153,8 +153,10 @@ me.drakeet.multitype:multitype:2.2.1
 com.x5dev:chunk-templates:3.5.0
 com.facebook.soloader:soloader:0.5.1
 com.facebook.rebound:rebound:0.3.8
+com.facebook.network.connectionclass:connectionclass:1.0.1
 org.slf4j:slf4j-api:1.7.30
 com.tencent:mmkv:1.0.19
+com.tencent.tbs.tbssdk:sdk:43608
 ```
 
 ## 接口描述：SDK以单例的形式对外开发( LzLiveClient.getDefault() )
