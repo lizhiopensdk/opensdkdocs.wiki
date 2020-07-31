@@ -8,9 +8,10 @@
 
 ### 2.请确保targetSdkVersion>=26，在AndroidManifest添加
 ```groovy
-tools:replace="android:name,android:label"
-如果targetSdkVersion>=29，请添加：android:networkSecurityConfig="@xml/lz_network_security_config"
+tools:replace="android:allowBackup,android:name,android:label"
+如果targetSdkVersion>=28，请添加：android:networkSecurityConfig="@xml/lz_network_security_config"
 ```
+若`android:allowBackup`没有用到可去掉.
 
 ### 3.添加SDK依赖的第三方包
 
@@ -18,55 +19,33 @@ Project build.gradle
 
 ```groovy
 buildscript {
-
     repositories {
-
-        jcenter()
-
         maven {
-
-           url 'https://maven.google.com/'
-
-           name 'Google'
-
-       }
-
+            url 'https://maven.google.com/'
+            name 'Google'
+        }
         maven { url 'http://maven.aliyun.com/nexus/content/groups/public' }
-
         maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
-
+        jcenter()
     }
-
     dependencies {
-
-        classpath 'com.android.tools.build:gradle:3.2.0'
-
+        classpath "com.android.tools.build:gradle:4.0.0"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.3.71"
-
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
     }
+}
 
-    }
-
-    allprojects {
-
-        repositories {
-
-            jcenter()
-
-            maven {
-
-                url 'https://maven.google.com/'
-
-                name 'Google'
-
-            }
-
+allprojects {
+    repositories {
+        maven {
+            url 'https://maven.google.com/'
+            name 'Google'
+        }
         maven { url 'http://maven.aliyun.com/nexus/content/groups/public' }
-
         maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
-
+        jcenter()
     }
-
 }
 ```
 
@@ -85,87 +64,24 @@ android {
     }
 
     packagingOptions {
-
         exclude 'lib/*/libRSSupport.so'
-
         exclude 'lib/*/librsjni.so'
-
         exclude 'META-INF/ktor-io.kotlin_module'
-
         exclude 'META-INF/proguard/coroutines.pro'
-
         exclude 'lib/arm64*/*.so'
-
         exclude 'lib/mips*/*.so'
-
         exclude 'lib/x86*/*.so'
-
         exclude 'lib/armeabi/*.so'
-
     }
 
     compileOptions {
-
         sourceCompatibility JavaVersion.VERSION_1_8
-
         targetCompatibility JavaVersion.VERSION_1_8
-
     }
-
 }
 
 dependencies {
     implementation 'com.lizhifm.sdk.live:lzlive-lib:+'
-}
-```
-
-若集成方遇到第三方库冲突,可使用exclude去掉sdk内部对应的库,如下:
-```groovy
-dependencies {
-
-    implementation 'com.android.support:appcompat-v7:26.1.0'
-
-    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
-
-    implementation('com.lizhifm.sdk.live:lzlive-lib:+') {
-
-        exclude group: 'com.android.support', module: 'appcompat-v7'
-
-        exclude group: 'com.android.support', module: 'constraint-layout'
-
-        exclude group: 'com.android.support', module: 'design'
-
-        exclude group: 'android.arch.lifecycle'
-
-        exclude group: 'com.android.databinding'
-
-        exclude group: 'com.google.code.gson'
-
-        exclude group: 'com.squareup.okhttp3'
-
-        exclude group: 'com.github.bumptech.glide'
-
-        exclude group: 'com.nineoldandroids'
-    }
-
-    //noinspection GradleCompatible
-    implementation "com.android.support:design:28.0.0"
-
-    implementation "com.squareup.okhttp3:okhttp:3.12.12"
-
-    implementation "com.squareup.okhttp3:logging-interceptor:3.12.12"
-
-    implementation "com.google.code.gson:gson:2.7"
-
-    implementation "android.arch.lifecycle:extensions:1.1.1"
-
-    implementation "android.arch.lifecycle:livedata:1.1.1"
-
-    implementation "com.github.bumptech.glide:glide:3.7.0"
-
-    implementation "io.reactivex.rxjava2:rxjava:2.2.8"
-
-    implementation 'com.nineoldandroids:library:2.4.0'
 }
 ```
 
@@ -175,17 +91,71 @@ dependencies {
     annotationProcessor "com.android.support:support-annotations:28.0.0"
 ```
 
-注意:
-
-1、compileSdkVersion需大于等于28
-
-2、lzlive-lib的版本不要直接使用com.lizhifm.sdk.live:lzlive-lib:+,需要找我们要明确的版本.(一般提供的demo里有明确版本)
-
 ### 4、混淆(见附件)
 
 proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'[混淆文件](https://github.com/lizhiopensdk/opensdkdocs/blob/master/proguard-project.txt)
 
 
+**常见集成问题:**
+
+1、compileSdkVersion需大于等于28,否则会报support转androidx相关的冲突问题,如资源报错.
+
+2、lzlive-lib的版本不要直接使用com.lizhifm.sdk.live:lzlive-lib:+,需要找我们要明确的版本.(一般提供的demo里有明确版本)
+
+3、若集成方遇到第三方库冲突,可使用exclude去掉sdk内部对应的库,如下(_**以下非全部第三方**_,如遇到报重复/找不到类的错误,请自行exclude对应的库的group或者屏蔽自身的第三方库,优先建议第二种处理方式):
+```groovy
+dependencies {
+    implementation 'com.android.support:appcompat-v7:26.1.0'
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    implementation('com.lizhifm.sdk.live:lzlive-lib:+') {
+        exclude group: 'com.android.support', module: 'appcompat-v7'
+        exclude group: 'com.android.support', module: 'constraint-layout'
+        exclude group: 'com.android.support', module: 'design'
+        exclude group: 'android.arch.lifecycle'
+        exclude group: 'com.android.databinding'
+        exclude group: 'com.google.code.gson'
+        exclude group: 'com.squareup.okhttp3'
+        exclude group: 'com.github.bumptech.glide'
+        exclude group: 'com.nineoldandroids'
+    }
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
+    //noinspection GradleCompatible
+    implementation "com.android.support:design:28.0.0"
+    implementation "com.squareup.okhttp3:okhttp:3.12.12"
+    implementation "com.squareup.okhttp3:logging-interceptor:3.4.1"
+    implementation "com.google.code.gson:gson:2.8.2"
+    implementation "android.arch.lifecycle:extensions:1.1.1"
+    implementation "android.arch.lifecycle:livedata:1.1.1"
+    implementation "io.reactivex.rxjava2:rxjava:2.2.8"
+    implementation 'com.nineoldandroids:library:2.4.0'
+    implementation("com.github.bumptech.glide:glide:4.9.0") {
+        exclude group: 'com.android.support'
+    }
+}
+```
+**第三方附录:**
+目前用到的第三方(_**除谷歌相关库**_)如下:
+```
+com.squareup.okhttp3:okhttp:3.12.12
+com.squareup.okhttp3:logging-interceptor:3.12.12
+com.google.code.gson:gson:2.8.2
+com.github.bumptech.glide:glide:4.9.0
+io.reactivex.rxjava2:rxjava:2.2.8
+com.trello.rxlifecycle2:rxlifecycle-android:2.0.1
+com.nineoldandroids:library:2.4.0
+com.scwang.smartrefresh:SmartRefreshLayout:1.1.0-alpha-29
+com.scwang.smartrefresh:SmartRefreshHeader:1.1.0-alpha-29
+com.makeramen:roundedimageview:2.2.1
+com.meituan.android.walle:library:1.1.6
+com.futuremind.recyclerfastscroll:fastscroll:0.2.5
+org.greenrobot:eventbus:3.1.1
+me.drakeet.multitype:multitype:2.2.1
+com.x5dev:chunk-templates:3.5.0
+com.facebook.soloader:soloader:0.5.1
+com.facebook.rebound:rebound:0.3.8
+org.slf4j:slf4j-api:1.7.30
+com.tencent:mmkv:1.0.19
+```
 
 ## 接口描述：SDK以单例的形式对外开发( LzLiveClient.getDefault() )
 
