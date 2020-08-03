@@ -216,7 +216,7 @@ com.tencent.tbs.tbssdk:sdk:43608
          * 开启最小化功能之后返回的房间状态
          *
          * @param isMinimized; //是否最小化
-         * @param liveState    直播状态 0：预告 1：直播中 2：未直播
+         * @param liveState    直播状态 -2：封禁 -1：直播结束 0：预告 1：直播中 
          * @param avatarUrl    主播头像 null：缺省
          */
         void onRoomState(boolean isMinimized, long liveId, int liveState, String avatarUrl);
