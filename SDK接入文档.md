@@ -162,18 +162,6 @@ com.tencent:mmkv:1.0.19
 com.tencent.tbs.tbssdk:sdk:43608
 ```
 
-## 服务端:充值回调
-1. 接入方准备: 充值回调地址 提供到荔枝
-2. 回调方式 post  表单提交  
-    回调参数:  
-   openId: 对应接入方注册openId  
-   orderId: 订单id  
-   amount: 充值RMB金额 /单位分  
-   finishTime: 完成时间 yyyyMMdd HH:mm:ss  
-   sign: 签名  
-3. 注意事项  
-   返回http状态码 200 表示成功 ,其他表示失败  
-   回调失败默认重试3次, 间隔5秒  
 
 ## 问题反馈
 1. 如果文档描述的错误问题，请将错误码，错误提示信息反馈给我们
