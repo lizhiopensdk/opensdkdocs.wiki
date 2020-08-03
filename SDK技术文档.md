@@ -384,7 +384,7 @@ com.tencent.tbs.tbssdk:sdk:43608
          */
         public String title;
         /**
-         * 主播名
+         * 直播间状态描述
          */
         public String subtitle;
         /**
