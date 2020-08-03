@@ -58,7 +58,7 @@ android {
 
     defaultConfig {
         multiDexEnabled true
-        ndk {//只能指定一种架构(这里使用armeabi-v7a,也可以用其他的,但必须只能用一种.且这个选择会影响到下面的packagingOptions).
+        ndk {//只能指定一种架构(目前只支持armeabi-v7a.且这个选择会影响到下面的packagingOptions).
             abiFilters 'armeabi-v7a' 
         }
     }
@@ -103,7 +103,7 @@ proguardFiles 'xxx.txt(app方原有混淆文件)' , 'proguard-project.txt'[混�
 
 2、lzlive-lib的版本不要直接使用com.lizhifm.sdk.live:lzlive-lib:+,需要找我们要明确的版本.(一般提供的demo里有明确版本).
 
-3、报找不到so库.这个问题需严格按照文档只指定一种cpu架构,且不能排除指定的这个架构的so库.
+3、报找不到so库.这个问题需严格按照文档只指定一种cpu架构(armeabi-v7a),且不能排除指定的这个架构的so库.
 
 4、若集成方遇到第三方库冲突,可使用exclude去掉sdk内部对应的库,如下(_**以下非全部第三方**_,如遇到报重复/找不到类的错误,请自行exclude对应的库的group或者屏蔽自身的第三方库,优先建议第二种处理方式):
 ```groovy
