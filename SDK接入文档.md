@@ -64,15 +64,8 @@ android {
     }
 
     packagingOptions {
-        exclude 'lib/*/libRSSupport.so'
-        exclude 'lib/*/librsjni.so'
         exclude 'META-INF/ktor-io.kotlin_module'
         exclude 'META-INF/proguard/coroutines.pro'
-        exclude 'lib/arm64*/*.so'
-        exclude 'lib/mips*/*.so'
-        exclude 'lib/x86*/*.so'
-        exclude 'lib/armeabi/*.so'
-        //exclude 'lib/armeabi-v7a/*.so'   //由于上面指定了armeabi-v7a,因此不能排除armeabi-v7a
     }
 
     compileOptions {
