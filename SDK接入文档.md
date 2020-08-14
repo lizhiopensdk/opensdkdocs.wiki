@@ -1,4 +1,4 @@
-## 以下描述中app方指的是接入方，SDK指的是开放能力SDK。
+## 以下描述中app方指的是接入方，SDK指的是开放能力SDK。(该文档针对1.0.29.26-SNAPSHOT+)
 
 ## 接入准备
 
@@ -82,7 +82,20 @@ android {
 }
 
 dependencies {
-    implementation 'com.lizhifm.sdk.live:lzlive-lib:+'
+    implementation 'com.lizhifm.sdk.live:lzlive-lib:版本号'
+    implementation 'com.android.support:appcompat-v7:28.0.0'
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    implementation "com.squareup.okhttp3:okhttp:3.12.12"
+    implementation "com.squareup.okhttp3:logging-interceptor:3.12.12"
+    implementation "com.google.code.gson:gson:2.7"
+    implementation "android.arch.lifecycle:extensions:1.1.1"
+    implementation "android.arch.lifecycle:livedata:1.1.1"
+    implementation "org.greenrobot:eventbus:3.1.1"
+    implementation "com.trello.rxlifecycle2:rxlifecycle-android:2.0.1"
+    implementation "com.android.support:multidex:1.0.2"
+    implementation "com.android.support:design:28.0.0"
+    implementation "com.github.bumptech.glide:glide:4.9.0"
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
 }
 ```
 
@@ -90,6 +103,11 @@ dependencies {
 ```groovy
     implementation "com.android.support:support-annotations:28.0.0"
     annotationProcessor "com.android.support:support-annotations:28.0.0"
+```
+且appcompat-v7和constraint-layout替换为:
+```groovy
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
 ```
 
 ### 4、混淆(见附件)
@@ -111,29 +129,23 @@ dependencies {
     implementation 'com.android.support:appcompat-v7:26.1.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'
     implementation('com.lizhifm.sdk.live:lzlive-lib:+') {
-        exclude group: 'com.android.support', module: 'appcompat-v7'
-        exclude group: 'com.android.support', module: 'constraint-layout'
-        exclude group: 'com.android.support', module: 'design'
         exclude group: 'android.arch.lifecycle'
         exclude group: 'com.android.databinding'
         exclude group: 'com.google.code.gson'
         exclude group: 'com.squareup.okhttp3'
         exclude group: 'com.github.bumptech.glide'
-        exclude group: 'com.nineoldandroids'
+        exclude group: 'com.lizhifm.sdk.lztencent.x5'
     }
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
-    //noinspection GradleCompatible
-    implementation "com.android.support:design:28.0.0"
     implementation "com.squareup.okhttp3:okhttp:3.12.12"
     implementation "com.squareup.okhttp3:logging-interceptor:3.4.1"
     implementation "com.google.code.gson:gson:2.8.2"
     implementation "android.arch.lifecycle:extensions:1.1.1"
     implementation "android.arch.lifecycle:livedata:1.1.1"
-    implementation "io.reactivex.rxjava2:rxjava:2.2.8"
-    implementation 'com.nineoldandroids:library:2.4.0'
     implementation("com.github.bumptech.glide:glide:4.9.0") {
         exclude group: 'com.android.support'
     }
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
+    implementation 'com.tencent.tbs.tbssdk:sdk:43608'
 }
 ```
 **第三方附录:**
@@ -147,7 +159,6 @@ io.reactivex.rxjava2:rxjava:2.2.8
 com.trello.rxlifecycle2:rxlifecycle-android:2.0.1
 com.nineoldandroids:library:2.4.0
 com.scwang.smartrefresh:SmartRefreshLayout:1.1.0-alpha-29
-com.scwang.smartrefresh:SmartRefreshHeader:1.1.0-alpha-29
 com.makeramen:roundedimageview:2.2.1
 com.meituan.android.walle:library:1.1.6
 com.futuremind.recyclerfastscroll:fastscroll:0.2.5
