@@ -357,11 +357,11 @@
     public class LzLiveClientInfo {
 
         /**
-         * 用户昵称，限制30个字符
+         * 用户昵称，限制30个字符，必填
          */
         public String nickName;
         /**
-         * 用户头像
+         * 用户头像，必填
          */
         public String avatarUrl;
         /**
