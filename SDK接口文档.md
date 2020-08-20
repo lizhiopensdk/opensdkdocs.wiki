@@ -21,7 +21,7 @@
     LzLiveClient.getDefault().init(this, false, false, "");
  ```
 
-### 2、注册回调监听
+### 2、注册回调监听（在初始化之后，必须调用）
 #### 接口签名 
  ```java
     public void registerCallBack(LzLiveCallback lzLiveCallback)
