@@ -126,7 +126,7 @@
 | -------- | ---------- | ---------------------------------------- |
 | openId   | String |  app方提供的唯一标识用户的id，sdk用来作为用户的唯一标识，限制36位；如果是游客模式请传LzLiveSession.DEFAULT_OPENID；    |
 | exId   | String |  直播流的类型标签，详见下面说明    |
-| freshType   | int32 |  刷新方式 1：数据刷新 2：下一页刷新（每页数据10条）；这里注意只有刷新方式选择为1，并且用户已经登录的时候，并且needUserDothing为true的时候，才会返回用户关注主播动态数据 |
+| freshType   | int32 |  刷新方式 1：数据刷新 2：下一页刷新（每页数据10条，返回的是总体个数例如：首次刷新返回了10条数据，下一页的时候总共返回20条）；这里注意用户已经登录的时候，并且needUserDothing为true的时候，才会返回用户关注主播动态数据 |
 | liveFlowCallback   | LiveFlowCallback | 刷新数据返回回调  |
 
 ##### exId包含标签说明：
